@@ -9,11 +9,14 @@ Vision 모델 및 파이프라인 최적화(TensorRT 등) study 노트.
 |---|---|---|
 | [`tensorrt/01_basic.ipynb`](notebooks/tensorrt/01_basic.ipynb) | PyTorch → ONNX → TensorRT 변환과 추론, 정확도·속도 비교 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/limJhyeok/vopt-learning/blob/main/notebooks/tensorrt/01_basic.ipynb) |
 | [`tensorrt/02_dynamic_shape.ipynb`](notebooks/tensorrt/02_dynamic_shape.ipynb) | static engine에 다른 batch를 넣으면 생기는 일, optimization profile로 dynamic shape engine 만들기 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/limJhyeok/vopt-learning/blob/main/notebooks/tensorrt/02_dynamic_shape.ipynb) |
+| [`host-device-overlap/01_producer_consumer_pattern.ipynb`](notebooks/host-device-overlap/01_producer_consumer_pattern.ipynb) | deque → multi thread → `queue.Queue`로 Producer-Consumer pattern 구현, race condition·busy waiting 문제와 해결 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/limJhyeok/vopt-learning/blob/main/notebooks/host-device-overlap/01_producer_consumer_pattern.ipynb) |
+| [`host-device-overlap/02_cpu_gpu_overlap.ipynb`](notebooks/host-device-overlap/02_cpu_gpu_overlap.ipynb) | pinned memory buffer pool + `non_blocking` 복사로 CPU↔GPU 전송 overlap, pageable 전송과 wall/GPU 시간 비교 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/limJhyeok/vopt-learning/blob/main/notebooks/host-device-overlap/02_cpu_gpu_overlap.ipynb) |
 
 ## 구조
 ```
 notebooks/            # study 노트북 (각 노트북 첫 셀 = Colab setup)
   tensorrt/           #   TensorRT 시리즈
+  host-device-overlap/ #   CPU(host)–GPU(device) 작업 overlap 시리즈
 src/vopt/             # study 본문과 무관한 헬퍼
   env.py              #   실행 환경 출력, GPU 태그
   cache.py            #   빌드 산출물 캐시 (로컬/Drive → GitHub Release → 빌드)
